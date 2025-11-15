@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>أسئلة المجموعات الذرية - تصحيح آلي</title>
+  <style>
+    body{font-family: "Segoe UI", Tahoma, Arial, sans-serif;direction: rtl;padding:20px;background:#f7f9fc;color:#0b1726}
+    .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(11,23,38,0.06)}
+    h1{font-size:22px;margin-bottom:10px}
+    .options{margin-top:8px}
+    label{display:block;padding:8px;border-radius:8px;margin-bottom:6px;cursor:pointer}
+    input[type=radio]{margin-left:8px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;margin-top:8px}
+    .check{background:#0b79d0;color:white}
+    .reveal{background:#e9eef8;color:#0b1726}
+    .correct{background:#e6f7ea;border-left:4px solid #28a745}
+    .incorrect{background:#fff4f4;border-left:4px solid #d9534f}
+    .explanation{margin-top:8px;padding:10px;border-radius:8px;background:#fafafa}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>أسئلة عن المجموعات الذرية</h1>
+    <p>اختر الإجابة الصحيحة ثم اضغط "عرض التصحيح" لمشاهدة الحل والشرح.</p>
+  </div>
+
+  <form id="quiz">
+
+    <div class="card" id="q1">
+      <strong>Q1. المجموعة الذرية الموجبة الوحيدة هي:</strong>
+      <div class="options">
+        <label><input type="radio" name="q1" value="هيدروكسيد"> هيدروكسيد</label>
+        <label><input type="radio" name="q1" value="كربونات"> كربونات</label>
+        <label><input type="radio" name="q1" value="أمونيوم"> أمونيوم</label>
+        <label><input type="radio" name="q1" value="نيترات"> نيترات</label>
+      </div>
+      <div class="explanation" data-correct="أمونيوم">&nbsp;</div>
+    </div>
+
+    <div class="card" id="q2">
+      <strong>Q2. اختر الإجابة الصحيحة علميًا لكل من العبارات التالية : أحد المجموعات الذرية التالية أحادية التكافؤ هو :</strong>
+      <div class="options">
+        <label><input type="radio" name="q2" value="فوسفات"> فوسفات</label>
+        <label><input type="radio" name="q2" value="هيدروكسيد"> هيدروكسيد</label>
+        <label><input type="radio" name="q2" value="كربونات"> كربونات</label>
+        <label><input type="radio" name="q2" value="كبريتات"> كبريتات</label>
+      </div>
+      <div class="explanation" data-correct="هيدروكسيد">&nbsp;</div>
+    </div>
+
+    <div class="card" id="q3">
+      <strong>Q3. أحد المجموعات الذرية التالية ثلاثية التكافؤ هو :</strong>
+      <div class="options">
+        <label><input type="radio" name="q3" value="فوسفات"> فوسفات</label>
+        <label><input type="radio" name="q3" value="نيترات"> نيترات</label>
+        <label><input type="radio" name="q3" value="أمونيوم"> أمونيوم</label>
+        <label><input type="radio" name="q3" value="كبريتات"> كبريتات</label>
+      </div>
+      <div class="explanation" data-correct="فوسفات">&nbsp;</div>
+    </div>
+
+    <div class="card" id="q4">
+      <strong>Q4. أي من المجموعات الذرية التالية تحمل 2 شحنات سالبة؟</strong>
+      <div class="options">
+        <label><input type="radio" name="q4" value="هيدروكسيد"> هيدروكسيد</label>
+        <label><input type="radio" name="q4" value="كبريتات"> كبريتات</label>
+        <label><input type="radio" name="q4" value="نيترات"> نيترات</label>
+        <label><input type="radio" name="q4" value="فوسفات"> فوسفات</label>
+      </div>
+      <div class="explanation" data-correct="كبريتات">&nbsp;</div>
+    </div>
+
+    <button type="button" class="btn check" id="show">عرض التصحيح</button>
+    <button type="button" class="btn reveal" id="reset">إعادة تعيين</button>
+  </form>
+
+  <script>
+    const details = {
+      q1: {
+        correct: 'أمونيوم',
+        reason: 'الأمونيوم (NH4+) هو أيون موجب الشحنة؛ أما الهيدروكسيد (OH-) والكربونات (CO3^2-) والنيترات (NO3-) فهي أيونات سالبة.'
+      },
+      q2: {
+        correct: 'هيدروكسيد',
+        reason: 'الهيدروكسيد OH- شحنتها -1 (أحادية التكافؤ). الفوسفات PO4^3- ثلاثية التكافؤ، الكربونات CO3^2- ثنائية، الكبريتات SO4^2- ثنائية.'
+      },
+      q3: {
+        correct: 'فوسفات',
+        reason: 'الفوسفات PO4^3- شحنتها -3 (ثلاثية التكافؤ). النيترات NO3- أحادية، الأمونيوم NH4+ موجب، الكبريتات SO4^2- ثنائية.'
+      },
+      q4: {
+        correct: 'كبريتات',
+        reason: 'التي تحمل شحنتين سالبتين هي الكبريتات (SO4^2-)، (الكربونات CO3^2- أيضاً تحمل شحنتين لكن ليست ضمن اختيارات السؤال).' 
+      }
+    };
+
+    function showAnswers(){
+      for(const k of ['q1','q2','q3','q4']){
+        const card = document.getElementById(k);
+        const chosen = card.querySelector('input[type=radio]:checked');
+        const correct = details[k].correct;
+        const expl = card.querySelector('.explanation');
+
+        // reset styles
+        card.classList.remove('correct','incorrect');
+        Array.from(card.querySelectorAll('label')).forEach(l=> l.style.opacity = '1');
+
+        if(!chosen){
+          card.classList.add('incorrect');
+          expl.innerHTML = '<strong>الإجابة الصحيحة:</strong> ' + correct + '<br>' + details[k].reason;
+        } else if(chosen.value === correct){
+          card.classList.add('correct');
+          expl.innerHTML = '<strong>صحيح ✅</strong> — ' + details[k].reason;
+        } else {
+          card.classList.add('incorrect');
+          expl.innerHTML = '<strong>خاطئ ✖</strong> الإجابة التي اخترتها: ' + chosen.value + '<br><strong>الإجابة الصحيحة:</strong> ' + correct + '<br>' + details[k].reason;
+          // visually dim the wrong choice
+          Array.from(card.querySelectorAll('label')).forEach(l=>{
+            if(l.querySelector('input').value !== correct) l.style.opacity = '0.7';
+            if(l.querySelector('input').value === correct) l.style.fontWeight = '700';
+          });
+        }
+      }
+    }
+
+    document.getElementById('show').addEventListener('click', showAnswers);
+    document.getElementById('reset').addEventListener('click', ()=>{
+      document.getElementById('quiz').reset();
+      ['q1','q2','q3','q4'].forEach(k=>{
+        const card = document.getElementById(k);
+        card.classList.remove('correct','incorrect');
+        const expl = card.querySelector('.explanation');
+        expl.innerHTML = '&nbsp;';
+        Array.from(card.querySelectorAll('label')).forEach(l=>{ l.style.opacity='1'; l.style.fontWeight='400' });
+      });
+    });
+  </script>
+</body>
+</html>
